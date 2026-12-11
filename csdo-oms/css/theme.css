@@ -1,0 +1,50 @@
+/* CSDO-OMS | Dark teal canvas with light-blue surfaces (final layer, overrides earlier files) */
+/* mockup theme: dark teal canvas, light-blue surfaces */
+:root:not([data-theme="none"]){--bg:#06384d;--card:#add8e6;--ink:#0b2a38;--mute:#31566a;--line:rgba(6,56,77,.18);--skyl:rgba(255,255,255,.5);--deep:#06384d;--mid:#4f8bb8;--cream:#fff8e6;--ok:#14664a;--okbg:#d6f0e4;--bad:#a84040;--badbg:#f6dcdc}
+:focus-visible{outline:3px solid #e0a82e!important;outline-offset:2px}
+body{background:var(--bg)}
+img.wm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,78vw);opacity:.1;pointer-events:none;z-index:0}
+#login,#app{position:relative;z-index:1}
+/* login: one light card on the canvas */
+#login{grid-template-columns:1fr}.brand{display:none}
+.box{background:#add8e6;border-radius:22px;padding:34px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.box h2,.box .sub{text-align:center}img.mark{width:120px;margin:0 auto 16px}
+.demo{background:var(--cream)}
+/* sidebar */
+#app{grid-template-columns:262px 1fr}
+aside{background:#add8e6;color:#06384d;margin:14px;height:calc(100vh - 28px);top:14px;border-radius:20px;padding:18px 14px}
+aside .logo{color:#06384d;font-size:17px;font-weight:700}aside img.sm{width:42px}
+.nav{background:#9dbfca;color:#06384d;border-radius:10px;font-weight:600}
+.nav:hover{background:#8db3c0}.nav.on{background:#fff8e6}
+.nav.out{background:#90abb4;color:#06384d;margin-top:auto;margin-bottom:2px}.nav.out:hover{background:#82a0aa}
+.me{background:#9dbfca;color:#06384d;border-radius:10px;padding:10px 14px}
+.me b{font-size:14px}
+main{position:relative;z-index:1}
+/* text that sits on the dark canvas */
+.top h2,.phead h2{color:#fff}.top p,.phead p{color:#b9dcea!important}
+.crumb{color:#add8e6}
+.tab{background:rgba(173,216,230,.22);color:#e6f5fb}.tab.on{background:#fff8e6;color:#06384d}
+.avatar{background:#fff8e6;color:#06384d}
+/* surfaces */
+.panel,.stat,.card{background:#add8e6;border:0;box-shadow:none;border-radius:20px}
+.card:hover{background:#bde3ef}
+.stat.hi{background:#add8e6}.stat.hi span{color:var(--mute)}.stat.hi b{color:var(--deep)}
+.bar{background:rgba(255,255,255,.6)}.bar i{background:#06384d}
+input,select{background:#fff;border-color:rgba(6,56,77,.22)}
+.btn{background:#06384d;color:#fff}.btn:hover{background:#0a4a66}
+.btn.soft{background:rgba(255,255,255,.7);color:#06384d}.btn.soft:hover{background:#fff}
+.btn.ghost{color:#06384d;border-color:rgba(6,56,77,.3)}.btn.ghost:hover{background:rgba(255,255,255,.5)}
+.btn.danger{background:#a84040;color:#fff}.btn.danger:hover{background:#923535}
+table tr:hover td{background:rgba(255,255,255,.28)}
+.day:hover{background:rgba(255,255,255,.5)}.day.today{box-shadow:inset 0 0 0 2px #06384d}.day i{background:#06384d}
+.node{background:rgba(255,255,255,.55);border-color:#4f8bb8}
+.medal{background:#fff8e6}
+dialog{background:#eaf6fb}
+.toast{background:#fff8e6;color:#06384d}.toast.bad{background:#a84040;color:#fff}
+@media (max-width:820px){aside{height:auto;margin:10px;top:auto}#app{grid-template-columns:1fr}.nav.out{margin-top:0}}
+.pill{white-space:nowrap}
+/* header action buttons sit on the dark canvas, so they use the cream surface */
+.top>.btn{background:#fff8e6;color:#06384d}.top>.btn:hover{background:#fff}
+.act{flex-wrap:wrap}
+.qopt{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:5px 0;cursor:pointer}.qopt input{width:auto;padding:0;margin-top:4px}
+dialog{max-height:90vh;overflow:auto}
