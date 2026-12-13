@@ -1,0 +1,72 @@
+/* CSDO-OMS | Phones, tablets and touch screens (loads last) */
+.mbar,.scrim{display:none}
+.mbar .bars{display:block;width:20px;height:2px;background:#06384d;box-shadow:0 -6px #06384d,0 6px #06384d}
+
+/* Tablets and below: the sidebar becomes a slide-in menu */
+@media (max-width:900px){
+ #app{display:block}
+ .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:#add8e6;color:#06384d;font-weight:700;font-size:17px}
+ .mbar img{width:38px;height:auto}
+ #menuBtn{all:unset;cursor:pointer;position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:#9dbfca}
+ #menuBtn.dot::after{content:"";position:absolute;top:7px;right:7px;width:10px;height:10px;border-radius:50%;background:#a84040;border:2px solid #9dbfca}
+ aside{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(300px,86vw);margin:0;border-radius:0 22px 22px 0;z-index:50;flex-direction:column;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-105%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
+ body.menu-open aside{transform:none;visibility:visible;transition:transform .22s ease}
+ aside{align-items:stretch}
+ aside .logo,aside .me{display:flex}
+ aside .me{display:block}
+ aside nav{flex-direction:column}
+ .nav{white-space:normal}
+ .nav.out{margin-top:auto}
+ .scrim{display:block;position:fixed;inset:0;z-index:40;background:rgba(6,40,56,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+ body.menu-open .scrim{opacity:1;pointer-events:auto}
+ body.menu-open{overflow:hidden}
+ main{padding:22px 16px calc(44px + env(safe-area-inset-bottom,0px));max-width:none}
+ .top h2{font-size:26px}
+ img.wm{width:92vw}
+}
+
+/* Phones */
+@media (max-width:640px){
+ #login{padding:14px}.formside{padding:0}
+ .box{padding:26px 18px;max-width:none}
+ .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+ .stat{padding:16px}.stat b{font-size:28px}
+ .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:18px}.top>.btn{width:100%}
+ .top h2{font-size:24px}
+ .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin-right:-16px;padding-right:16px}.tab{white-space:nowrap}
+ .tools input,.tools select{max-width:none;width:100%}
+ .panel{padding:16px;border-radius:18px}
+ .kv{grid-template-columns:1fr 1fr}
+ .phead{flex-wrap:wrap}
+ .node{min-width:130px}
+ .lvl{gap:10px}
+ dialog{width:calc(100vw - 20px);padding:20px;border-radius:20px}
+ .row{flex-direction:column-reverse}.row .btn{width:100%}
+ #toasts{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}.toast{max-width:none}
+ .cnav h3{font-size:16px}
+ .rules span{flex-direction:column}
+ /* tables become stacked cards */
+ .tw{overflow:visible}
+ table,tbody,tr,td{display:block;width:100%}
+ th,table tr:has(>th){display:none}
+ table tr{padding:12px 0;border-bottom:1px solid var(--line)}
+ table tr:last-child{border-bottom:0}
+ table td{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:4px 0;border:0;text-align:right}
+ table td[data-label]::before{content:attr(data-label);flex:none;color:var(--mute);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding-top:3px}
+ table td:not([data-label]){justify-content:flex-start;text-align:left}
+ table tr:hover td{background:none}
+ .act{justify-content:flex-start;flex-wrap:wrap}
+}
+
+/* Touch screens: bigger targets, and 16px text so iPhones don't zoom into fields */
+@media (pointer:coarse){
+ .btn{min-height:44px}.btn.sm{min-height:40px}
+ .nav{min-height:46px;display:flex;align-items:center}
+ .tab{padding:10px 16px}
+ .day{padding:12px 0}
+ .roles button{padding:13px 8px}
+ input,select{font-size:16px}
+}
+
+/* let the content column shrink so wide tables scroll inside their panel */
+main{min-width:0}
