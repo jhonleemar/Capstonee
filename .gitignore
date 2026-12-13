@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules
+dist
+*.local
+
+# Secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editors and system files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
